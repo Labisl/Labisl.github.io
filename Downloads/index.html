@@ -276,17 +276,21 @@ flex-wrap: wrap;
 }
 
 .copyright-note {
-margin-top: 40px;
-padding-top: 20px;
-border-top: 1px solid rgba(130,150,190,0.35);
+margin: 0 0 24px;
+padding: 12px 16px;
+background: rgba(255,255,255,0.58);
+border: 1px solid rgba(255,255,255,0.92);
+border-radius: 12px;
 color: #475569;
 font-size: 0.95em;
 text-align: center;
+box-shadow: 0 6px 14px rgba(72,94,148,0.08);
 }
 
 .copyright-note a {
 color: #1f2937;
 text-decoration: underline;
+font-weight: 700;
 }
 
 .midi-player {
@@ -321,6 +325,10 @@ color: #475569;
 <h1>My Projects</h1>
 <a href="../index.html" class="back-btn">← Home</a>
 </header>
+
+<div class="copyright-note">
+<p>For copyright information and licensing, see the <a href="COPYRIGHTINFO.txt">copyright licence</a></p>
+</div>
 
 <div class="tracks-list">
 <div class="track">
@@ -491,9 +499,6 @@ Your browser does not support the audio element.
   </div>
 </section>
 
-<div class="copyright-note">
-<p>For copyright information and licensing, see the <a href="COPYRIGHTINFO.txt">copyright licence</a></p>
-</div>
 </div>
 
 <script src="midi.js"></script>
