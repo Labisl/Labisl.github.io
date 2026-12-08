@@ -1,25 +1,27 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Labisl Music</title>
 </head>
 <body>
-  <p id="loading-message">Loading music controls…</p>
+  <p id="loading-message">Loading music page…</p>
   <script>
     (async () => {
       const sourceUrl = 'https://raw.githubusercontent.com/Labisl/Labisl.github.io/24d3d2c8c792e2ffefa38d8dc66755979483c202/Downloads/index.html';
 
       try {
         const response = await fetch(sourceUrl, { cache: 'no-cache' });
-        if (!response.ok) throw new Error(`Could not load page: ${response.status}`);
+        if (!response.ok) throw new Error(`Could not load the original page: ${response.status}`);
 
         let html = await response.text();
+
         html = html.replace(
           'const speeds = [0.05,0.25,0.5,0.75,1,1.25,1.5,1.75,2,2.25,2.5,2.75,3,3.25,3.5,3.75,4,4.25,4.5,4.75,5,5.25,5.5,5.75,6,6.25,6.5,6.75,7,7.25,7.5,8];',
           'const speeds = [0.01,0.05,0.1,0.25,0.5,0.75,1,1.25,1.5,1.75,2,2.25,2.5,2.75,3,3.25,3.5,3.75,4,4.25,4.5,4.75,5,5.25,5.5,5.75,6,6.25,6.5,6.75,7,7.25,7.5,8];'
         );
+
         html = html.replaceAll(
           'min="0" max="31" step="1" value="4"',
           'min="0" max="33" step="1" value="6"'
